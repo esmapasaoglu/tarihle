@@ -1,25 +1,61 @@
 {
   "expo": {
-    "name": "tarihle",
+    "name": "Tarihle",
     "slug": "tarihle",
     "version": "1.0.0",
+    "scheme": "tarihle",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "app.tarihle.mobile"
     },
     "android": {
+      "package": "app.tarihle.mobile",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#2F45E0",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
+      "permissions": ["android.permission.READ_CALENDAR", "android.permission.WRITE_CALENDAR"],
+      "blockedPermissions": ["android.permission.CAMERA", "android.permission.RECORD_AUDIO"],
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-sharing",
+        {
+          "ios": { "enabled": false },
+          "android": {
+            "enabled": true,
+            "singleShareMimeTypes": ["text/plain", "image/*"]
+          }
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Tarihle, mesajlardan bulduğun etkinlikleri takvimine eklemek için takvim erişimi ister."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Tarihle, seçtiğin ekran görüntüsündeki tarihi okumak için fotoğraflarına erişir. Görsel telefonundan çıkmaz.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
