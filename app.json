@@ -20,8 +20,14 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "permissions": ["android.permission.READ_CALENDAR", "android.permission.WRITE_CALENDAR"],
-      "blockedPermissions": ["android.permission.CAMERA", "android.permission.RECORD_AUDIO"],
+      "permissions": [
+        "android.permission.READ_CALENDAR",
+        "android.permission.WRITE_CALENDAR"
+      ],
+      "blockedPermissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -32,10 +38,15 @@
       [
         "expo-sharing",
         {
-          "ios": { "enabled": false },
+          "ios": {
+            "enabled": false
+          },
           "android": {
             "enabled": true,
-            "singleShareMimeTypes": ["text/plain", "image/*"]
+            "singleShareMimeTypes": [
+              "text/plain",
+              "image/*"
+            ]
           }
         }
       ],
@@ -56,6 +67,17 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "909ed97a-2834-465a-8747-1ce8e5e42a9b"
+      }
+    },
+    "owner": "esmanurpasaoglu"
   }
 }
